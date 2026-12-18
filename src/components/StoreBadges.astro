@@ -10,7 +10,7 @@ interface Props {
 const { location, class: className = "" } = Astro.props;
 ---
 
-<div class={cn("flex flex-col sm:flex-row sm:items-center items-start gap-4", className)}>
+<div class={cn("flex flex-col items-start gap-4 sm:flex-row sm:items-center", className)}>
   <a
     href={APP_STORE_URL}
     class="inline-block"

@@ -28,13 +28,14 @@ In production these are set in Netlify → Site config → Environment variables
 
 ## Commands
 
-| Command        | Description                                |
-| -------------- | ------------------------------------------ |
-| `yarn dev`     | Start local dev server at `localhost:4321` |
-| `yarn build`   | Build for production                       |
-| `yarn preview` | Preview production build locally           |
-| `yarn lint`    | Check for lint and formatting issues       |
-| `yarn fix`     | Auto-fix lint and formatting issues        |
+| Command          | Description                                |
+| ---------------- | ------------------------------------------ |
+| `yarn dev`       | Start local dev server at `localhost:4321` |
+| `yarn build`     | Build for production                       |
+| `yarn preview`   | Preview production build locally           |
+| `yarn lint`      | Check for lint and formatting issues       |
+| `yarn fix`       | Auto-fix lint and formatting issues        |
+| `yarn typecheck` | Type-check the site (`astro check`)        |
 
 ## Deployment
 
