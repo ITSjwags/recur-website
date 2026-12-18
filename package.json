@@ -9,7 +9,6 @@
     "preview": "astro preview",
     "lint": "oxlint --max-warnings=0 && oxfmt --check",
     "fix": "oxlint --fix && oxfmt",
-    "prepare": "lefthook install",
     "typecheck": "astro check"
   },
   "dependencies": {

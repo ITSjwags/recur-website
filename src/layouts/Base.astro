@@ -116,6 +116,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
           }),
           (e.__SV = 1));
       })(document, window.posthog || []);
+      // oxlint-enable
       posthog.init(POSTHOG_KEY, {
         api_host: POSTHOG_HOST,
         persistence: "memory",

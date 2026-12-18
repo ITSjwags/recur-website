@@ -5,7 +5,6 @@ publish = "dist"
 [build.environment]
 NODE_ENV = "production"
 NODE_VERSION = "22"
-LEFTHOOK = "0"
 
 [[redirects]]
 from = "/sitemap.xml"
