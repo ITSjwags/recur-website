@@ -19,22 +19,22 @@ yarn dev               # http://localhost:4321
 
 ## Environment variables
 
-| Variable | Description |
-|---|---|
-| `PUBLIC_POSTHOG_KEY` | PostHog project API key (get from PostHog → Settings → Project token & ID) |
-| `PUBLIC_POSTHOG_HOST` | PostHog ingest host (defaults to `https://us.i.posthog.com`) |
+| Variable              | Description                                                                |
+| --------------------- | -------------------------------------------------------------------------- |
+| `PUBLIC_POSTHOG_KEY`  | PostHog project API key (get from PostHog → Settings → Project token & ID) |
+| `PUBLIC_POSTHOG_HOST` | PostHog ingest host (defaults to `https://us.i.posthog.com`)               |
 
 In production these are set in Netlify → Site config → Environment variables.
 
 ## Commands
 
-| Command | Description |
-|---|---|
-| `yarn dev` | Start local dev server at `localhost:4321` |
-| `yarn build` | Build for production |
-| `yarn preview` | Preview production build locally |
-| `yarn lint` | Check for lint and formatting issues |
-| `yarn fix` | Auto-fix lint and formatting issues |
+| Command        | Description                                |
+| -------------- | ------------------------------------------ |
+| `yarn dev`     | Start local dev server at `localhost:4321` |
+| `yarn build`   | Build for production                       |
+| `yarn preview` | Preview production build locally           |
+| `yarn lint`    | Check for lint and formatting issues       |
+| `yarn fix`     | Auto-fix lint and formatting issues        |
 
 ## Deployment
 

@@ -10,5 +10,8 @@ export default defineConfig({
   integrations: [react(), sitemap()],
   vite: {
     plugins: [tailwindcss()],
+    // Astro builds for esnext, which drops CSS prefixes Safari 16-17 still
+    // needs (backdrop-filter). Vite's own preset keeps them, and Vite updates it.
+    build: { target: 'baseline-widely-available' },
   },
 });
