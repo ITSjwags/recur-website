@@ -8,11 +8,13 @@ const { title, stagger = 1 } = Astro.props;
 ---
 
 <div class={`animate-on-scroll stagger-${stagger} flex gap-6`}>
-  <div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mt-0.5">
+  <div class="mt-0.5 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
     <slot name="icon" />
   </div>
   <div>
-    <h3 class="text-xl font-semibold mb-3">{title}</h3>
-    <p class="text-muted-foreground leading-relaxed"><slot /></p>
+    <h3 class="mb-3 text-xl font-semibold">{title}</h3>
+    <p class="leading-relaxed text-muted-foreground">
+      <slot />
+    </p>
   </div>
 </div>
