@@ -1,38 +1,38 @@
 ---
-import { Image } from 'astro:assets';
-import lifestyleImg from '../assets/lifestyle.webp';
-import lifestyleHeroImg from '../assets/lifestyle-hero.webp';
-import FaqAccordion from '../components/FaqAccordion';
-import FeatureCard from '../components/FeatureCard.astro';
-import Footer from '../components/Footer.astro';
-import Nav from '../components/Nav.astro';
-import SectionLabel from '../components/SectionLabel.astro';
-import StoreBadges from '../components/StoreBadges.astro';
-import Base from '../layouts/Base.astro';
-import { APP_STORE_URL, PLAY_STORE_URL } from '../lib/constants';
+import { Image } from "astro:assets";
+
+import lifestyleHeroImg from "../assets/lifestyle-hero.webp";
+import lifestyleImg from "../assets/lifestyle.webp";
+import FaqAccordion from "../components/FaqAccordion";
+import FeatureCard from "../components/FeatureCard.astro";
+import Footer from "../components/Footer.astro";
+import Nav from "../components/Nav.astro";
+import SectionLabel from "../components/SectionLabel.astro";
+import StoreBadges from "../components/StoreBadges.astro";
+import Base from "../layouts/Base.astro";
+import { APP_STORE_URL, PLAY_STORE_URL } from "../lib/constants";
 
 const appBase = {
-  '@type': 'SoftwareApplication',
-  name: 'Recur',
-  description:
-    'Strength training that adapts to your history. Built for bodies with history.',
-  applicationCategory: 'HealthApplication',
-  url: 'https://recur.fit',
+  "@type": "SoftwareApplication",
+  name: "Recur",
+  description: "Strength training that adapts to your history. Built for bodies with history.",
+  applicationCategory: "HealthApplication",
+  url: "https://recur.fit",
   offers: [
-    { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD' },
-    { '@type': 'Offer', name: 'Pro Monthly', price: '9.99', priceCurrency: 'USD' },
-    { '@type': 'Offer', name: 'Pro Yearly', price: '79.99', priceCurrency: 'USD' },
+    { "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD" },
+    { "@type": "Offer", name: "Pro Monthly", price: "9.99", priceCurrency: "USD" },
+    { "@type": "Offer", name: "Pro Yearly", price: "79.99", priceCurrency: "USD" },
   ],
 };
 
 const faqs = [
   {
-    question: 'Is Recur free?',
+    question: "Is Recur free?",
     answer:
-      'Three workouts a week, no card. Want more, or want to track progress over time? Pro is $9.99/month or $79.99/year.',
+      "Three workouts a week, no card. Want more, or want to track progress over time? Pro is $9.99/month or $79.99/year.",
   },
   {
-    question: 'What equipment do I need?',
+    question: "What equipment do I need?",
     answer:
       "Whatever you have at home: dumbbells, kettlebells, or bodyweight. Tell Recur what you're working with and it goes from there.",
   },
@@ -47,38 +47,45 @@ const faqs = [
       "Tell Recur what to skip. If your shoulder's been acting up or your knee's been cranky lately, flag it and that area just gets left alone.",
   },
   {
-    question: 'Where is Recur available?',
-    answer: 'Download it on the App Store or Google Play.',
+    question: "Where is Recur available?",
+    answer: "Download it on the App Store or Google Play.",
   },
   {
-    question: 'Is this a fixed program or does it actually change?',
+    question: "Is this a fixed program or does it actually change?",
     answer:
       "It changes. Recur builds each workout from your logged sets, effort, swaps, breaks, and any pain you've flagged. There's no template repeating on a schedule. If your last three weeks looked different, your next workout will too.",
   },
   {
-    question: 'Do I need to plan my own workouts?',
+    question: "Do I need to plan my own workouts?",
     answer:
       "No planning needed. Open the app, tap start. Recur checks what you've been doing, what you have, and how hard you've been pushing, then builds from that.",
   },
 ];
 ---
 
-<Base title="Recur | Home strength-training app for bodies with history." description="Strength training for adults who train at home and want to stay consistent without getting hurt or burned out. Adapts to breaks, works around pain, builds momentum that lasts.">
-  <script type="application/ld+json" is:inline set:html={JSON.stringify({
-    '@context': 'https://schema.org',
-    '@graph': [
-      { ...appBase, operatingSystem: 'iOS', downloadUrl: APP_STORE_URL },
-      { ...appBase, operatingSystem: 'ANDROID', downloadUrl: PLAY_STORE_URL },
-      {
-        '@type': 'Organization',
-        name: 'Recur',
-        url: 'https://recur.fit',
-        logo: 'https://recur.fit/icon.png',
-        sameAs: [APP_STORE_URL, PLAY_STORE_URL],
-      },
-    ],
-  })} />
-  <main class="min-h-[100dvh] bg-background text-foreground overflow-x-hidden">
+<Base
+  title="Recur | Home strength-training app for bodies with history."
+  description="Strength training for adults who train at home and want to stay consistent without getting hurt or burned out. Adapts to breaks, works around pain, builds momentum that lasts."
+>
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        { ...appBase, operatingSystem: "iOS", downloadUrl: APP_STORE_URL },
+        { ...appBase, operatingSystem: "ANDROID", downloadUrl: PLAY_STORE_URL },
+        {
+          "@type": "Organization",
+          name: "Recur",
+          url: "https://recur.fit",
+          logo: "https://recur.fit/icon.png",
+          sameAs: [APP_STORE_URL, PLAY_STORE_URL],
+        },
+      ],
+    })}
+  />
+  <main class="min-h-[100dvh] overflow-x-hidden bg-background text-foreground">
     <Nav />
 
     <!-- Hero -->
@@ -89,21 +96,27 @@ const faqs = [
         fetchpriority="high"
         widths={[640, 828, 1200, 1920]}
         sizes="100vw"
-        class="absolute inset-0 w-full h-full object-cover object-center opacity-25 mix-blend-multiply dark:opacity-40 dark:mix-blend-luminosity"
+        class="absolute inset-0 h-full w-full object-cover object-center opacity-25 mix-blend-multiply dark:opacity-40 dark:mix-blend-luminosity"
       />
       <div class="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-transparent"></div>
-      <div class="relative z-10 max-w-6xl mx-auto px-6 flex items-center min-h-[90vh]">
+      <div class="relative z-10 mx-auto flex min-h-[90vh] max-w-6xl items-center px-6">
         <div class="w-full md:w-2/3">
           <div class="flex flex-col items-start pt-24 pb-20 md:py-0">
-            <h1 class="animate-fade-up stagger-1 text-[clamp(3.2rem,7vw,6.5rem)] font-semibold tracking-tighter leading-[1.0] text-foreground mb-6">
-              Built for bodies<br />with history.
+            <h1 class="animate-fade-up stagger-1 mb-6 text-[clamp(3.2rem,7vw,6.5rem)] leading-[1.0] font-semibold tracking-tighter text-foreground">
+              Built for bodies
+              <br />
+              with history.
             </h1>
-            <p class="animate-fade-up stagger-2 text-xl md:text-2xl text-muted-foreground max-w-md mb-10 leading-relaxed">
+            <p class="animate-fade-up stagger-2 mb-10 max-w-md text-xl leading-relaxed text-muted-foreground md:text-2xl">
               The home strength-training app that adapts to yours. No gym, no starting over.
             </p>
             <StoreBadges location="hero" class="animate-fade-up stagger-3" />
-            <p class="animate-fade-up stagger-3 text-sm text-muted-foreground mt-4">
-              Your training and injury data stays yours. We don't sell it. See our <a href="/privacy/" class="underline hover:text-foreground transition-colors">privacy policy</a>.
+            <p class="animate-fade-up stagger-3 mt-4 text-sm text-muted-foreground">
+              Your training and injury data stays yours. We don't sell it. See our{" "}
+              <a href="/privacy/" class="underline transition-colors hover:text-foreground">
+                privacy policy
+              </a>
+              .
             </p>
           </div>
         </div>
@@ -111,11 +124,13 @@ const faqs = [
     </section>
 
     <!-- Value prop band -->
-    <section class="bg-surface-dark py-20 border-t border-white/5">
-      <div class="max-w-6xl mx-auto px-6">
-        <p class="animate-on-scroll text-3xl md:text-5xl lg:text-6xl font-semibold leading-tight tracking-tight text-surface-dark-foreground">
-          Adapts to breaks.<br />
-          Works around pain.<br />
+    <section class="border-t border-white/5 bg-surface-dark py-20">
+      <div class="mx-auto max-w-6xl px-6">
+        <p class="animate-on-scroll text-3xl leading-tight font-semibold tracking-tight text-surface-dark-foreground md:text-5xl lg:text-6xl">
+          Adapts to breaks.
+          <br />
+          Works around pain.
+          <br />
           <span class="text-primary-light">Builds momentum that lasts.</span>
         </p>
       </div>
@@ -123,151 +138,296 @@ const faqs = [
 
     <!-- Who this is for -->
     <section class="py-28">
-      <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-start">
+      <div class="mx-auto grid max-w-6xl items-start gap-16 px-6 md:grid-cols-2">
         <div class="animate-on-scroll">
           <SectionLabel class="mb-6">Who it's for</SectionLabel>
-          <h2 class="text-3xl md:text-4xl font-semibold leading-snug tracking-tight">
-            People who keep<br />coming back.
+          <h2 class="text-3xl leading-snug font-semibold tracking-tight md:text-4xl">
+            People who keep
+            <br />
+            coming back.
           </h2>
         </div>
-        <p class="animate-on-scroll text-lg md:text-xl text-muted-foreground leading-relaxed">
-          You've trained before. You've stopped before. Maybe you've got an
-          old injury that flares up, or a schedule that makes consistency
-          hard. <strong class="text-foreground font-semibold">Recur is for people who know that perfect weeks don't exist</strong> and want an app that gets it.
-          Not for absolute beginners or competitive lifters chasing PRs.
-          Recur is for people rebuilding a habit that keeps slipping.
+        <p class="animate-on-scroll text-lg leading-relaxed text-muted-foreground md:text-xl">
+          You've trained before. You've stopped before. Maybe you've got an old injury that flares
+          up, or a schedule that makes consistency hard.{" "}
+          <strong class="font-semibold text-foreground">
+            Recur is for people who know that perfect weeks don't exist
+          </strong>{" "}
+          and want an app that gets it. Not for absolute beginners or competitive lifters chasing
+          PRs. Recur is for people rebuilding a habit that keeps slipping.
         </p>
       </div>
     </section>
 
     <!-- Features -->
-    <section id="how-it-works" class="py-24 bg-card border-y border-border/60">
-      <div class="max-w-6xl mx-auto px-6">
+    <section id="how-it-works" class="border-y border-border/60 bg-card py-24">
+      <div class="mx-auto max-w-6xl px-6">
         <SectionLabel class="animate-on-scroll mb-16">A different relationship with training</SectionLabel>
-        <div class="grid md:grid-cols-2 gap-x-20 gap-y-14">
+        <div class="grid gap-x-20 gap-y-14 md:grid-cols-2">
           <FeatureCard title="Progress you don't have to reset" stagger={1}>
-            <svg slot="icon" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            It learns from your actual sessions: how hard you pushed, what you swapped, how your body responded. Then it builds from there. Take a couple weeks off? We automatically ease you back in. No punishment, no starting over.
+            <svg
+              slot="icon"
+              class="h-6 w-6"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            It learns from your actual sessions: how hard you pushed, what you swapped, how your
+            body responded. Then it builds from there. Take a couple weeks off? We automatically
+            ease you back in. No punishment, no starting over.
           </FeatureCard>
           <FeatureCard title="Works around pain, not through it" stagger={2}>
-            <svg slot="icon" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 12 15 16 10"></polyline></svg>
-            Flag an ache, we route around it. Shoulders, knees, back. The app learns what bothers you and keeps you moving without aggravating it.
+            <svg
+              slot="icon"
+              class="h-6 w-6"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 12 15 16 10"></polyline>
+            </svg>
+            Flag an ache, we route around it. Shoulders, knees, back. The app learns what bothers
+            you and keeps you moving without aggravating it.
           </FeatureCard>
           <FeatureCard title="Just tap start" stagger={1}>
-            <svg slot="icon" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-            No planning, no decision fatigue. We generate your workout based on what you need today, so the hardest part is just showing up.
+            <svg
+              slot="icon"
+              class="h-6 w-6"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            No planning, no decision fatigue. We generate your workout based on what you need today,
+            so the hardest part is just showing up.
           </FeatureCard>
           <FeatureCard title="Built for home workouts" stagger={2}>
-            <svg slot="icon" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-            Dumbbells. Kettlebells. Bodyweight. Whatever you've got works. No gym, no complicated setup. Just strength training that adapts to what you already have.
+            <svg
+              slot="icon"
+              class="h-6 w-6"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            Dumbbells. Kettlebells. Bodyweight. Whatever you've got works. No gym, no complicated
+            setup. Just strength training that adapts to what you already have.
           </FeatureCard>
         </div>
       </div>
     </section>
 
     <!-- How Recur adapts -->
-    <section class="py-24 bg-card border-b border-border/60">
-      <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-start">
+    <section class="border-b border-border/60 bg-card py-24">
+      <div class="mx-auto grid max-w-6xl items-start gap-16 px-6 md:grid-cols-2">
         <div class="animate-on-scroll">
           <SectionLabel class="mb-6">How it works</SectionLabel>
-          <h2 class="text-3xl md:text-4xl font-semibold leading-snug tracking-tight">
-            Not a template.<br />It actually changes.
+          <h2 class="text-3xl leading-snug font-semibold tracking-tight md:text-4xl">
+            Not a template.
+            <br />
+            It actually changes.
           </h2>
         </div>
-        <p class="animate-on-scroll text-lg md:text-xl text-muted-foreground leading-relaxed">
-          Recur builds each workout from your logged sets: what you lifted, how hard it felt,
-          what you swapped out, and how long it's been since your last session. Flag a knee or
-          a shoulder and it routes around that area instead of pushing through it. Take three
-          weeks off and it starts you back at a sensible volume instead of where you left off.
-          It's not a fixed program repeating on a schedule. It's built from what you actually did.
+        <p class="animate-on-scroll text-lg leading-relaxed text-muted-foreground md:text-xl">
+          Recur builds each workout from your logged sets: what you lifted, how hard it felt, what
+          you swapped out, and how long it's been since your last session. Flag a knee or a shoulder
+          and it routes around that area instead of pushing through it. Take three weeks off and it
+          starts you back at a sensible volume instead of where you left off. It's not a fixed
+          program repeating on a schedule. It's built from what you actually did.
         </p>
       </div>
     </section>
 
     <!-- Pricing -->
     <section id="pricing" class="py-28">
-      <div class="max-w-6xl mx-auto px-6">
+      <div class="mx-auto max-w-6xl px-6">
         <div class="animate-on-scroll mb-16 max-w-3xl">
           <SectionLabel class="mb-6">Pricing</SectionLabel>
-          <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight mb-6">
+          <h2 class="mb-6 text-3xl leading-tight font-semibold tracking-tight md:text-5xl">
             Every workout. Free.
           </h2>
-          <p class="text-lg md:text-xl text-muted-foreground leading-relaxed">
+          <p class="text-lg leading-relaxed text-muted-foreground md:text-xl">
             Three a week, no card. Pay for unlimited, full history, and progress charts.
           </p>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-6">
+        <div class="grid gap-6 md:grid-cols-2">
           <!-- Free -->
-          <div class="animate-on-scroll border border-border rounded-3xl p-8 md:p-10 flex flex-col">
-            <h3 class="text-2xl font-semibold tracking-tight mb-2">Free</h3>
-            <p class="text-muted-foreground mb-8">For three workouts a week.</p>
-            <ul class="space-y-3 text-base flex-1">
-              <li class="flex gap-3 items-start">
-                <svg class="w-5 h-5 text-primary mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <div class="animate-on-scroll flex flex-col rounded-3xl border border-border p-8 md:p-10">
+            <h3 class="mb-2 text-2xl font-semibold tracking-tight">Free</h3>
+            <p class="mb-8 text-muted-foreground">For three workouts a week.</p>
+            <ul class="flex-1 space-y-3 text-base">
+              <li class="flex items-start gap-3">
+                <svg
+                  class="mt-0.5 h-5 w-5 shrink-0 text-primary"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
                 <span>3 workouts a week</span>
               </li>
-              <li class="flex gap-3 items-start">
-                <svg class="w-5 h-5 text-primary mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <li class="flex items-start gap-3">
+                <svg
+                  class="mt-0.5 h-5 w-5 shrink-0 text-primary"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
                 <span>Limited workout history</span>
               </li>
-              <li class="flex gap-3 items-start">
-                <svg class="w-5 h-5 text-primary mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <li class="flex items-start gap-3">
+                <svg
+                  class="mt-0.5 h-5 w-5 shrink-0 text-primary"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
                 <span>No ads, ever</span>
               </li>
             </ul>
-            <p class="mt-8 pt-6 border-t border-border text-base font-semibold">Free, forever. No card.</p>
+            <p class="mt-8 border-t border-border pt-6 text-base font-semibold">
+              Free, forever. No card.
+            </p>
           </div>
 
           <!-- Pro -->
-          <div class="animate-on-scroll border-2 border-primary rounded-3xl p-8 md:p-10 bg-primary/5 flex flex-col" style="animation-delay: 0.1s;">
-            <h3 class="text-2xl font-semibold tracking-tight mb-2">Pro</h3>
-            <p class="text-muted-foreground mb-8">Everything in Free, plus the data.</p>
-            <ul class="space-y-3 text-base flex-1">
-              <li class="flex gap-3 items-start">
-                <svg class="w-5 h-5 text-primary mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <div
+            class="animate-on-scroll flex flex-col rounded-3xl border-2 border-primary bg-primary/5 p-8 md:p-10"
+            style="animation-delay: 0.1s"
+          >
+            <h3 class="mb-2 text-2xl font-semibold tracking-tight">Pro</h3>
+            <p class="mb-8 text-muted-foreground">Everything in Free, plus the data.</p>
+            <ul class="flex-1 space-y-3 text-base">
+              <li class="flex items-start gap-3">
+                <svg
+                  class="mt-0.5 h-5 w-5 shrink-0 text-primary"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
                 <span>Unlimited workouts</span>
               </li>
-              <li class="flex gap-3 items-start">
-                <svg class="w-5 h-5 text-primary mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <li class="flex items-start gap-3">
+                <svg
+                  class="mt-0.5 h-5 w-5 shrink-0 text-primary"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
                 <span>Full workout history</span>
               </li>
-              <li class="flex gap-3 items-start">
-                <svg class="w-5 h-5 text-primary mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <li class="flex items-start gap-3">
+                <svg
+                  class="mt-0.5 h-5 w-5 shrink-0 text-primary"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
                 <span>Progress charts for every exercise</span>
               </li>
-              <li class="flex gap-3 items-start">
-                <svg class="w-5 h-5 text-primary mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <li class="flex items-start gap-3">
+                <svg
+                  class="mt-0.5 h-5 w-5 shrink-0 text-primary"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
                 <span>Priority support</span>
               </li>
             </ul>
-            <p class="mt-8 pt-6 border-t border-primary/30 text-base font-semibold">
-              <span class="text-foreground">$9.99</span><span class="text-muted-foreground"> / month</span>
+            <p class="mt-8 border-t border-primary/30 pt-6 text-base font-semibold">
+              <span class="text-foreground">$9.99</span>
+              <span class="text-muted-foreground"> / month</span>
               <span class="text-muted-foreground"> &middot; </span>
-              <span class="text-foreground">$79.99</span><span class="text-muted-foreground"> / year</span>
+              <span class="text-foreground">$79.99</span>
+              <span class="text-muted-foreground"> / year</span>
               <span class="text-primary"> (save 33%, 4 months free)</span>
             </p>
           </div>
         </div>
-
       </div>
     </section>
 
     <!-- Lifestyle image block -->
     <section class="py-10 pb-24">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="animate-on-scroll rounded-3xl overflow-hidden relative bg-foreground dark:bg-card">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="animate-on-scroll relative overflow-hidden rounded-3xl bg-foreground dark:bg-card">
           <Image
             src={lifestyleImg}
             alt="Person working out calmly at home with dumbbells"
             loading="lazy"
             widths={[640, 828, 1200, 1600]}
             sizes="100vw"
-            class="w-full h-[420px] md:h-[560px] object-cover opacity-40 mix-blend-luminosity dark:opacity-40 dark:mix-blend-luminosity"
+            class="h-[420px] w-full object-cover opacity-40 mix-blend-luminosity md:h-[560px] dark:opacity-40 dark:mix-blend-luminosity"
           />
           <div class="absolute inset-0 flex items-end p-10 md:p-16">
             <div class="max-w-lg">
-              <p class="text-3xl md:text-5xl font-semibold text-surface-dark-foreground leading-tight tracking-tight">
+              <p class="text-3xl leading-tight font-semibold tracking-tight text-surface-dark-foreground md:text-5xl">
                 Show up when you can. It's enough.
               </p>
             </div>
@@ -278,20 +438,24 @@ const faqs = [
 
     <!-- FAQ -->
     <section id="faq" class="py-28">
-      <script type="application/ld+json" is:inline set:html={JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faqs.map(faq => ({
-          '@type': 'Question',
-          name: faq.question,
-          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-        })),
-      })} />
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="max-w-3xl mx-auto">
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          })),
+        })}
+      />
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="mx-auto max-w-3xl">
           <div class="animate-on-scroll mb-16">
             <SectionLabel class="mb-6">FAQ</SectionLabel>
-            <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight">
+            <h2 class="text-3xl leading-tight font-semibold tracking-tight md:text-5xl">
               Common questions.
             </h2>
           </div>
@@ -303,22 +467,31 @@ const faqs = [
     <!-- Download CTA -->
     <section
       id="download"
-      class="py-32 bg-surface-dark relative overflow-hidden border-t border-white/5"
+      class="relative overflow-hidden border-t border-white/5 bg-surface-dark py-32"
     >
-      <div class="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full bg-primary/15 blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-40 -left-40 w-[400px] h-[400px] rounded-full bg-primary/8 blur-3xl pointer-events-none"></div>
+      <div class="pointer-events-none absolute -top-40 -right-40 h-[500px] w-[500px] rounded-full bg-primary/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-40 -left-40 h-[400px] w-[400px] rounded-full bg-primary/8 blur-3xl"></div>
 
-      <div class="max-w-6xl mx-auto px-6 text-center relative z-10">
+      <div class="relative z-10 mx-auto max-w-6xl px-6 text-center">
         <div class="animate-on-scroll">
-          <SectionLabel class="text-primary mb-5">Ready when you are.</SectionLabel>
-          <h2 class="text-5xl md:text-7xl font-semibold tracking-tight mb-12 text-surface-dark-foreground">
-            Stop starting<br />over.
+          <SectionLabel class="mb-5 text-primary">Ready when you are.</SectionLabel>
+          <h2 class="mb-12 text-5xl font-semibold tracking-tight text-surface-dark-foreground md:text-7xl">
+            Stop starting
+            <br />
+            over.
           </h2>
         </div>
 
         <StoreBadges location="footer_cta" class="animate-on-scroll justify-center" />
-        <p class="animate-on-scroll text-sm text-muted-foreground/80 mt-6">
-          Your training and injury data stays yours. We don't sell it. See our <a href="/privacy/" class="underline hover:text-surface-dark-foreground transition-colors">privacy policy</a>.
+        <p class="animate-on-scroll mt-6 text-sm text-muted-foreground/80">
+          Your training and injury data stays yours. We don't sell it. See our{" "}
+          <a
+            href="/privacy/"
+            class="underline transition-colors hover:text-surface-dark-foreground"
+          >
+            privacy policy
+          </a>
+          .
         </p>
       </div>
     </section>
