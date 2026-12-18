@@ -25,3 +25,6 @@ jobs:
       - run: yarn lint
       - run: yarn typecheck
       - run: yarn build
+        env:
+          # The build requires a key; CI output is never deployed.
+          PUBLIC_POSTHOG_KEY: ci-placeholder
