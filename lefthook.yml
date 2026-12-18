@@ -1,0 +1,14 @@
+# Lint fixes run before formatting, since both can rewrite the same file.
+pre-commit:
+  piped: true
+  commands:
+    lint:
+      priority: 1
+      glob: "*.{js,mjs,cjs,ts,tsx,astro}"
+      run: yarn oxlint --fix --max-warnings=0 {staged_files}
+      stage_fixed: true
+    format:
+      priority: 2
+      glob: "*.{js,mjs,cjs,ts,tsx,astro,json,jsonc,md,css,html,toml,yml,yaml}"
+      run: yarn oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true

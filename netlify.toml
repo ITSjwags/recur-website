@@ -1,12 +1,13 @@
 [build]
-  command = "yarn install && yarn build"
-  publish = "dist"
+command = "yarn install && yarn build"
+publish = "dist"
 
 [build.environment]
-  NODE_ENV = "production"
-  NODE_VERSION = "22"
+NODE_ENV = "production"
+NODE_VERSION = "22"
+LEFTHOOK = "0"
 
 [[redirects]]
-  from = "/sitemap.xml"
-  to = "/sitemap-index.xml"
-  status = 301
+from = "/sitemap.xml"
+to = "/sitemap-index.xml"
+status = 301

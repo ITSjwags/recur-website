@@ -1,17 +1,16 @@
 {
   "name": "recur-website",
-  "type": "module",
   "version": "1.0.0",
   "private": true,
-  "resolutions": {
-    "css-what": "8.1.0"
-  },
+  "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "lint": "biome check .",
-    "fix": "biome check --fix ."
+    "lint": "oxlint --max-warnings=0 && oxfmt --check",
+    "fix": "oxlint --fix && oxfmt",
+    "prepare": "lefthook install",
+    "typecheck": "astro check"
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",
@@ -33,6 +32,11 @@
     "typescript": "6.0.3"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11"
+    "lefthook": "2.3.3",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0"
+  },
+  "resolutions": {
+    "css-what": "8.1.0"
   }
 }
